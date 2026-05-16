@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yazan - Professional Cinematic Film</title>
+
+<style>
+body{
+margin:0;
+background:black;
+color:white;
+font-family:Arial;
+overflow:hidden;
+}
+
+/* cinematic background */
+.bg{
+position:fixed;
+inset:0;
+background:radial-gradient(circle at center, #1a1a2e, #000);
+z-index:-2;
+}
+
+/* subtle moving light */
+.light{
+position:absolute;
+width:200px;
+height:200px;
+background:rgba(0,255,255,0.08);
+filter:blur(80px);
+animation:move 8s infinite alternate;
+}
+
+@keyframes move{
+from{transform:translate(0,0);}
+to{transform:translate(200px,100px);}
+}
+
+/* main scene */
+#scene{
+position:fixed;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+transition:opacity 1s ease, transform 1s ease;
+}
+
+.fadeOut{
+opacity:0;
+transform:scale(1.05);
+}
+
+.icon{
+font-size:100px;
+animation:float 3s infinite ease-in-out;
+}
+
+h1{
+font-size:34px;
+margin:10px 0;
+letter-spacing:2px;
+animation:glow 2s infinite alternate;
+}
+
+p{
+max-width:750px;
+font-size:18px;
+opacity:0.85;
+line-height:1.7;
+}
+
+button{
+position:fixed;
+top:20px;
+left:20px;
+padding:10px 15px;
+cursor:pointer;
+z-index:10;
+background:white;
+border:none;
+border-radius:8px;
+}
+
+/* animations */
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px cyan;}
+to{text-shadow:0 0 25px white;}
+}
+
+/* progress bar */
+#bar{
+position:fixed;
+bottom:0;
+left:0;
+height:4px;
+width:0%;
+background:cyan;
+transition:width 0.5s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+<div class="light"></div>
+</div>
+
+<button onclick="startMovie()">▶ Start Film</button>
+<div id="bar"></div>
+
+<div id="scene">
+<div class="icon" id="icon">🎬</div>
+<h1 id="title">Yazan Cinematic Film</h1>
+<p id="text">Press start to begin a professional cinematic experience.</p>
+</div>
+
+<script>
+const scenes=[
+{
+icon:"🐉",
+title:"The Awakening",
+text:"In a quiet village, Yazan discovers a force beyond imagination that changes everything."
+},
+{
+icon:"🌀",
+title:"The Portal",
+text:"A mysterious portal opens, pulling him into a world beyond time and reality."
+},
+{
+icon:"🦖",
+title:"The Lost World",
+text:"Ancient dinosaurs and elemental dragons rule a forgotten ecosystem."
+},
+{
+icon:"🔥",
+title:"Transformation",
+text:"Yazan gains the power of fire and becomes something beyond human."
+},
+{
+icon:"⚔️",
+title:"War of Worlds",
+text:"A massive war begins between guardians, dragons, and Yazan’s new empire."
+},
+{
+icon:"👑",
+title:"The Eternal King",
+text:"Yazan rises as ruler of the eternal forest, shaping destiny itself."
+}
+];
+
+let i=0;
+let interval;
+
+function show(n){
+const scene=document.getElementById("scene");
+scene.classList.add("fadeOut");
+
+setTimeout(()=>{
+document.getElementById("icon").textContent=scenes[n].icon;
+document.getElementById("title").textContent=scenes[n].title;
+document.getElementById("text").textContent=scenes[n].text;
+
+scene.classList.remove("fadeOut");
+},500);
+
+// progress
+let progress=((n+1)/scenes.length)*100;
+document.getElementById("bar").style.width=progress+"%";
+}
+
+function startMovie(){
+i=0;
+show(i);
+
+clearInterval(interval);
+
+interval=setInterval(()=>{
+i++;
+if(i>=scenes.length){clearInterval(interval);return;}
+show(i);
+},3500);
+}
+</script>
+
+</body>
+</html>
